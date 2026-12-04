@@ -1,0 +1,95 @@
+{
+ "pairs": 582,
+ "groups": 285,
+ "distinct_ctl": 542,
+ "fortress_matched": {
+  "nn200": {
+   "broken": 67.4,
+   "by_att": 59.3,
+   "win": 127,
+   "loss": 45,
+   "score": 0.57
+  },
+  "so200": {
+   "broken": 51.0,
+   "by_att": 43.3,
+   "win": 60,
+   "loss": 53,
+   "score": 0.506
+  },
+  "so1000": {
+   "broken": 68.4,
+   "by_att": 61.9,
+   "win": 174,
+   "loss": 21,
+   "score": 0.631
+  },
+  "so3000": {
+   "broken": 77.0,
+   "by_att": 71.3,
+   "win": 211,
+   "loss": 6,
+   "score": 0.676
+  }
+ },
+ "control": {
+  "nn200": {
+   "broken": 69.8,
+   "by_att": 62.2,
+   "win": 149,
+   "loss": 19,
+   "score": 0.612
+  },
+  "so200": {
+   "broken": 62.7,
+   "by_att": 54.5,
+   "win": 92,
+   "loss": 44,
+   "score": 0.541
+  },
+  "so1000": {
+   "broken": 73.9,
+   "by_att": 66.7,
+   "win": 183,
+   "loss": 20,
+   "score": 0.64
+  },
+  "so3000": {
+   "broken": 81.8,
+   "by_att": 75.9,
+   "win": 239,
+   "loss": 7,
+   "score": 0.699
+  }
+ },
+ "D_broken_nn200_minus_so200": {
+  "diff": 9.3,
+  "lo": 2.4,
+  "hi": 16.2
+ },
+ "D_score_nn200_minus_so200": {
+  "diff": -0.6,
+  "lo": -3.9,
+  "hi": 2.6
+ },
+ "D_broken_nn200_minus_so1000": {
+  "diff": 3.1,
+  "lo": -3.5,
+  "hi": 9.9
+ },
+ "D_score_nn200_minus_so1000": {
+  "diff": -3.3,
+  "lo": -7.1,
+  "hi": 0.5
+ },
+ "D_broken_nn200_minus_so3000": {
+  "diff": 2.4,
+  "lo": -3.3,
+  "hi": 8.2
+ },
+ "D_score_nn200_minus_so3000": {
+  "diff": -1.8,
+  "lo": -5.4,
+  "hi": 1.9
+ }
+}

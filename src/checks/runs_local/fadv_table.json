@@ -1,0 +1,228 @@
+{
+ "all": {
+  "n": 617,
+  "nn200": {
+   "broken": 67.1,
+   "by_att": 59.5,
+   "win": 132,
+   "loss": 47
+  },
+  "so200": {
+   "broken": 51.1,
+   "by_att": 43.4,
+   "win": 64,
+   "loss": 55
+  },
+  "so1000": {
+   "broken": 68.4,
+   "by_att": 61.6,
+   "win": 180,
+   "loss": 21
+  },
+  "so3000": {
+   "broken": 76.8,
+   "by_att": 71.2,
+   "win": 225,
+   "loss": 6
+  },
+  "nn200_minus_so200": {
+   "diff": 16.0,
+   "lo": 11.0,
+   "hi": 20.9,
+   "groups": 527
+  },
+  "nn200_minus_so1000": {
+   "diff": -1.3,
+   "lo": -5.9,
+   "hi": 3.4,
+   "groups": 527
+  },
+  "nn200_minus_so3000": {
+   "diff": -9.7,
+   "lo": -14.5,
+   "hi": -5.0,
+   "groups": 527
+  }
+ },
+ "adv2": {
+  "n": 162,
+  "nn200": {
+   "broken": 59.9,
+   "by_att": 56.8,
+   "win": 34,
+   "loss": 14
+  },
+  "so200": {
+   "broken": 48.1,
+   "by_att": 43.8,
+   "win": 16,
+   "loss": 13
+  },
+  "so1000": {
+   "broken": 74.1,
+   "by_att": 64.8,
+   "win": 49,
+   "loss": 5
+  },
+  "so3000": {
+   "broken": 80.9,
+   "by_att": 75.3,
+   "win": 71,
+   "loss": 1
+  },
+  "nn200_minus_so200": {
+   "diff": 11.7,
+   "lo": 1.9,
+   "hi": 21.1,
+   "groups": 149
+  },
+  "nn200_minus_so1000": {
+   "diff": -14.2,
+   "lo": -24.1,
+   "hi": -4.9,
+   "groups": 149
+  },
+  "nn200_minus_so3000": {
+   "diff": -21.0,
+   "lo": -30.4,
+   "hi": -11.6,
+   "groups": 149
+  }
+ },
+ "classic": {
+  "n": 227,
+  "nn200": {
+   "broken": 69.2,
+   "by_att": 63.4,
+   "win": 62,
+   "loss": 13
+  },
+  "so200": {
+   "broken": 52.0,
+   "by_att": 48.9,
+   "win": 24,
+   "loss": 25
+  },
+  "so1000": {
+   "broken": 70.0,
+   "by_att": 66.5,
+   "win": 84,
+   "loss": 8
+  },
+  "so3000": {
+   "broken": 79.7,
+   "by_att": 77.1,
+   "win": 102,
+   "loss": 1
+  },
+  "nn200_minus_so200": {
+   "diff": 17.2,
+   "lo": 8.7,
+   "hi": 26.0,
+   "groups": 198
+  },
+  "nn200_minus_so1000": {
+   "diff": -0.9,
+   "lo": -8.1,
+   "hi": 6.4,
+   "groups": 198
+  },
+  "nn200_minus_so3000": {
+   "diff": -10.6,
+   "lo": -18.5,
+   "hi": -2.5,
+   "groups": 198
+  }
+ },
+ "imhotep": {
+  "n": 196,
+  "nn200": {
+   "broken": 61.7,
+   "by_att": 49.5,
+   "win": 20,
+   "loss": 15
+  },
+  "so200": {
+   "broken": 38.8,
+   "by_att": 28.6,
+   "win": 8,
+   "loss": 9
+  },
+  "so1000": {
+   "broken": 57.7,
+   "by_att": 50.0,
+   "win": 29,
+   "loss": 2
+  },
+  "so3000": {
+   "broken": 67.9,
+   "by_att": 59.7,
+   "win": 47,
+   "loss": 2
+  },
+  "nn200_minus_so200": {
+   "diff": 23.0,
+   "lo": 13.2,
+   "hi": 32.4,
+   "groups": 167
+  },
+  "nn200_minus_so1000": {
+   "diff": 4.1,
+   "lo": -5.8,
+   "hi": 13.6,
+   "groups": 167
+  },
+  "nn200_minus_so3000": {
+   "diff": -6.1,
+   "lo": -16.0,
+   "hi": 3.1,
+   "groups": 167
+  }
+ },
+ "dynasty": {
+  "n": 194,
+  "nn200": {
+   "broken": 70.1,
+   "by_att": 64.9,
+   "win": 50,
+   "loss": 19
+  },
+  "so200": {
+   "broken": 62.4,
+   "by_att": 52.1,
+   "win": 32,
+   "loss": 21
+  },
+  "so1000": {
+   "broken": 77.3,
+   "by_att": 67.5,
+   "win": 67,
+   "loss": 11
+  },
+  "so3000": {
+   "broken": 82.5,
+   "by_att": 75.8,
+   "win": 76,
+   "loss": 3
+  },
+  "nn200_minus_so200": {
+   "diff": 7.7,
+   "lo": 0.0,
+   "hi": 15.5,
+   "groups": 162
+  },
+  "nn200_minus_so1000": {
+   "diff": -7.2,
+   "lo": -14.8,
+   "hi": 0.5,
+   "groups": 162
+  },
+  "nn200_minus_so3000": {
+   "diff": -12.4,
+   "lo": -20.1,
+   "hi": -4.9,
+   "groups": 162
+  }
+ },
+ "distinct": 544
+}

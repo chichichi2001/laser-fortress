@@ -1,0 +1,28 @@
+{
+ "games": 134,
+ "scored": 134,
+ "ours_win": 116,
+ "draw": 14,
+ "ours_loss": 4,
+ "ours_score": 0.918,
+ "elo_diff": 419,
+ "khetai_illegal": 0,
+ "khetai_hang": 0,
+ "ms_ours": 935,
+ "ms_kh": 973,
+ "depth_ours": 5,
+ "depth_kh": 4,
+ "plies": 82,
+ "engine": "rust",
+ "ourMs": 1000,
+ "khSecs": 1,
+ "cfg": {
+  "w": {
+   "dist": 40,
+   "turns": 20,
+   "mirror": 20
+  },
+  "order": true
+ },
+ "minutes": 89.5
+}

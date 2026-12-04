@@ -1,0 +1,8 @@
+{"seed":100001,"ours_silver":true,"open":2,"plies":130,"winner":2,"score":0.5,"illegal":null,"ms_ours":1004,"ms_kh":970,"depth_ours":5,"depth_kh":5,"max_ms_ours":1030,"max_ms_kh":983}
+{"seed":100001,"ours_silver":false,"open":2,"plies":29,"winner":0,"score":0,"illegal":null,"ms_ours":796,"ms_kh":972,"depth_ours":4,"depth_kh":4,"max_ms_ours":1005,"max_ms_kh":986}
+{"seed":100000,"ours_silver":true,"open":2,"plies":162,"winner":1,"score":0,"illegal":null,"ms_ours":979,"ms_kh":971,"depth_ours":5,"depth_kh":5,"max_ms_ours":1023,"max_ms_kh":986}
+{"seed":100000,"ours_silver":false,"open":2,"plies":96,"winner":1,"score":1,"illegal":null,"ms_ours":969,"ms_kh":968,"depth_ours":5,"depth_kh":5,"max_ms_ours":1011,"max_ms_kh":987}
+{"seed":100003,"ours_silver":true,"open":2,"plies":51,"winner":0,"score":1,"illegal":null,"ms_ours":964,"ms_kh":972,"depth_ours":4,"depth_kh":4,"max_ms_ours":1007,"max_ms_kh":983}
+{"seed":100003,"ours_silver":false,"open":2,"plies":24,"winner":2,"score":0.5,"illegal":null,"ms_ours":1002,"ms_kh":970,"depth_ours":4,"depth_kh":4,"max_ms_ours":1004,"max_ms_kh":978}
+{"seed":100002,"ours_silver":true,"open":2,"plies":134,"winner":2,"score":0.5,"illegal":null,"ms_ours":1003,"ms_kh":972,"depth_ours":4,"depth_kh":4,"max_ms_ours":1009,"max_ms_kh":984}
+{"seed":100002,"ours_silver":false,"open":2,"plies":200,"winner":-1,"score":0.5,"illegal":null,"ms_ours":985,"ms_kh":975,"depth_ours":5,"depth_kh":5,"max_ms_ours":1012,"max_ms_kh":985}

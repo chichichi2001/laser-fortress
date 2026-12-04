@@ -1,0 +1,34 @@
+{
+ "A": "pvs,null2,qs2,ev3,dc18,rep94",
+ "B": "pvs,null2,qs2,ev3",
+ "ms": 200,
+ "verdict": "H0",
+ "games": 376,
+ "pairs_0_025_05_075_1": [
+  15,
+  39,
+  87,
+  38,
+  9
+ ],
+ "win": 94,
+ "draw": 175,
+ "loss": 107,
+ "score": 0.483,
+ "elo": -12,
+ "elo_95": [
+  -36,
+  12
+ ],
+ "llr": -2.99,
+ "bounds": [
+  -2.94,
+  2.94
+ ],
+ "elo0": 0,
+ "elo1": 20,
+ "plies": 135,
+ "depth_a": 4.47,
+ "depth_b": 4.47,
+ "minutes": 83.4
+}

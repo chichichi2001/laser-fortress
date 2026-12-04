@@ -1,0 +1,12 @@
+{
+ "D_broken_so1000_minus_so200": {
+  "diff": 6.2,
+  "lo": -1.6,
+  "hi": 13.9
+ },
+ "D_broken_so3000_minus_so200": {
+  "diff": 6.9,
+  "lo": 0.3,
+  "hi": 13.5
+ }
+}

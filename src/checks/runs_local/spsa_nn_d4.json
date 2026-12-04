@@ -1,0 +1,4 @@
+{ "params": [ { "name": "nn", "init": 25, "min": 1, "max": 100, "c": 10 } ],
+  "flags": "pvs,null2,qs2,w3=100/80/77/493/-633/-148/-2/-19/-9/58/5/-28,mate500", "depth": 4,
+  "opponent": { "flags": "pvs,null2,qs2,w3=100/80/77/493/-633/-148/-2/-19/-9/58/5/-28,mate500", "depth": 4, "contempt": 0 },
+  "iters": 300, "lr": 0.5, "A": 30, "seed": 1, "setups": ["classic", "imhotep", "dynasty"] }

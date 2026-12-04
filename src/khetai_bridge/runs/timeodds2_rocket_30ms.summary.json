@@ -1,0 +1,32 @@
+{
+ "games": 120,
+ "scored": 117,
+ "ours_win": 66,
+ "draw": 27,
+ "ours_loss": 24,
+ "ours_score": 0.679,
+ "elo_diff": 131,
+ "khetai_illegal": 3,
+ "khetai_hang": 0,
+ "ours_hang": 0,
+ "ms_ours": 37,
+ "ms_kh": 933,
+ "depth_ours": 3,
+ "depth_kh": 4,
+ "plies": 89,
+ "engine": "rust",
+ "ourMs": 30,
+ "khSecs": 1,
+ "cfg": {
+  "w": {
+   "dist": 40,
+   "turns": 20,
+   "mirror": 20
+  },
+  "order": true,
+  "contempt": 0,
+  "flags": "pvs,null2,qs2,w3=100/80/77/493/-633/-148/-2/-19/-9/58/5/-28,mate500",
+  "setup": "classic"
+ },
+ "minutes": 44.6
+}

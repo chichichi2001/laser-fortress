@@ -1,0 +1,77 @@
+{
+ "n": 357,
+ "kariage200": 66.7,
+ "rocket200": 44.8,
+ "rocket1000": 67.8,
+ "rocket3000": 67.2,
+ "kariage200_minus_rocket1000": {
+  "diff": -1.1,
+  "lo": -8.7,
+  "hi": 7.1,
+  "groups": 212
+ },
+ "kariage200_minus_rocket3000": {
+  "diff": -0.6,
+  "lo": -7.5,
+  "hi": 6.1,
+  "groups": 212
+ },
+ "yurui": {
+  "n": 97,
+  "kariage200": 68,
+  "rocket200": 44,
+  "rocket1000": 66,
+  "rocket3000": 71
+ },
+ "futsuu": {
+  "n": 98,
+  "kariage200": 69,
+  "rocket200": 43,
+  "rocket1000": 65,
+  "rocket3000": 66
+ },
+ "katai": {
+  "n": 61,
+  "kariage200": 74,
+  "rocket200": 49,
+  "rocket1000": 77,
+  "rocket3000": 77
+ },
+ "hito": {
+  "n": 101,
+  "kariage200": 58,
+  "rocket200": 45,
+  "rocket1000": 66,
+  "rocket3000": 58
+ },
+ "strength": {
+  "pairs": 180,
+  "score": 0.504,
+  "elo_kariage200_vs_rocket1000": 3,
+  "elo_95": [
+   -26,
+   32
+  ],
+  "per_setup": {
+   "classic": {
+    "score": 0.446,
+    "w": 39,
+    "d": 29,
+    "l": 52
+   },
+   "imhotep": {
+    "score": 0.396,
+    "w": 17,
+    "d": 61,
+    "l": 42
+   },
+   "dynasty": {
+    "score": 0.671,
+    "w": 60,
+    "d": 41,
+    "l": 19
+   }
+  }
+ },
+ "elo_rocket1000_vs_kariage200": -3
+}

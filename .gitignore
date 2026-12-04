@@ -1,0 +1,5 @@
+engine-rs/target/
+__pycache__/
+*.pyc
+paper/fig/*.png
+node_modules/

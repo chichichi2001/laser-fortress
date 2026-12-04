@@ -1,0 +1,161 @@
+{
+ "point": {
+  "elo": -4.41,
+  "E_att": -3.67,
+  "E_def": -7.48,
+  "D": 3.81,
+  "NN_minus_SS": -11.15,
+  "elo_classic": -0.83,
+  "E_att_classic": -5.65,
+  "E_def_classic": -6.37,
+  "elo_imhotep": -67.0,
+  "E_att_imhotep": 2.38,
+  "E_def_imhotep": -9.52,
+  "elo_dynasty": 54.21,
+  "E_att_dynasty": -7.74,
+  "E_def_dynasty": -6.55
+ },
+ "ci95": {
+  "elo": [
+   -18.22,
+   9.65
+  ],
+  "E_att": [
+   -5.81,
+   -1.47
+  ],
+  "E_def": [
+   -9.7,
+   -5.2
+  ],
+  "D": [
+   0.63,
+   6.9
+  ],
+  "NN_minus_SS": [
+   -14.21,
+   -7.9
+  ],
+  "elo_classic": [
+   -28.19,
+   25.69
+  ],
+  "E_att_classic": [
+   -9.64,
+   -1.79
+  ],
+  "E_def_classic": [
+   -10.12,
+   -2.56
+  ],
+  "elo_imhotep": [
+   -89.62,
+   -44.92
+  ],
+  "E_att_imhotep": [
+   -0.83,
+   5.54
+  ],
+  "E_def_imhotep": [
+   -12.98,
+   -6.07
+  ],
+  "elo_dynasty": [
+   29.85,
+   79.97
+  ],
+  "E_att_dynasty": [
+   -12.02,
+   -3.51
+  ],
+  "E_def_dynasty": [
+   -10.95,
+   -1.9
+  ]
+ },
+ "cells_pct": {
+  "N_def_N_att": 22.5,
+  "N_def_S_att": 25.6,
+  "S_def_N_att": 29.4,
+  "S_def_S_att": 33.6
+ },
+ "network_score_by_setup": {
+  "classic": 0.499,
+  "imhotep": 0.405,
+  "dynasty": 0.577
+ },
+ "record": {
+  "X": {
+   "games": 1260,
+   "A_win": 366,
+   "A_loss": 382,
+   "draw_or_cut": 512,
+   "cut_200": 453,
+   "mean_plies": 138.8,
+   "depth_A": 4.41,
+   "depth_B": 5.84,
+   "depth_by_part": {
+    "31": [
+     4.53,
+     5.99
+    ],
+    "32": [
+     4.51,
+     5.97
+    ],
+    "33": [
+     4.2,
+     5.57
+    ]
+   }
+  },
+  "N": {
+   "games": 1260,
+   "A_win": 357,
+   "A_loss": 331,
+   "draw_or_cut": 572,
+   "cut_200": 478,
+   "mean_plies": 140.1,
+   "depth_A": 4.35,
+   "depth_B": 4.36,
+   "depth_by_part": {
+    "31": [
+     4.49,
+     4.49
+    ],
+    "32": [
+     4.45,
+     4.46
+    ],
+    "33": [
+     4.11,
+     4.12
+    ]
+   }
+  },
+  "S": {
+   "games": 1260,
+   "A_win": 331,
+   "A_loss": 309,
+   "draw_or_cut": 620,
+   "cut_200": 506,
+   "mean_plies": 141.5,
+   "depth_A": 5.86,
+   "depth_B": 5.87,
+   "depth_by_part": {
+    "31": [
+     6.07,
+     6.07
+    ],
+    "32": [
+     5.97,
+     5.98
+    ],
+    "33": [
+     5.56,
+     5.56
+    ]
+   }
+  }
+ }
+}
