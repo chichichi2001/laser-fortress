@@ -14,7 +14,7 @@ Positions come from 3,034 games between search-only engines at 200 ms per move, 
 
 Plies are counted from the initial setup, random opening plies included. Counting starts at ply 20 (a run already under way is counted from there), the last position of a game is not counted, and from each game and defending side we took the first position of the first run of the required length. The levels do not order difficulty.
 
-Bootstrap: 4,000 resamples drawn with Python's `random` module, seed 1; the interval is the 101st and 3,900th of the sorted values.
+Bootstrap: 4,000 resamples drawn with Python's `random` module, seed 1. Groups are listed in the order of their first position number, and each resample draws as many groups as there are with `random.choice`; the interval is the 101st and 3,900th of the sorted values. The rate is computed over the positions of the drawn groups.
 
 ## Break rates by level (old Table 2 rows)
 
@@ -49,7 +49,7 @@ The 617 positions contain 544 distinct ones; the repeats were mostly reached ear
 Pairs share the setup, the material difference (capped at 3) and the group size (capped at 7), and are at most six plies apart (582 pairs).
 
 - Network minus search-only 200 ms: +16 points on the formation side, +7 on the matched side; difference +9 (+2 to +16), the quantity fixed in advance. In game score the difference was −1 (−4 to +3).
-- Gain of the 1 s search-only engine over the 200 ms one, formation side minus matched side: +6 (−2 to +14); at 3 s, +7 (0 to +14).
+- Gain of the 1 s search-only engine over the 200 ms one, formation side minus matched side: +6 (−2 to +14); at 3 s, +7 (0 to +13).
 - The network's gain exceeded that of the 1 s engine by 3 points (−4 to +10).
 
 ## Reselected positions (Section 5.4)

@@ -1,4 +1,4 @@
-# Strength against the 200 ms search-only engine (Section 5.3, last sentence; Limitations)
+# Strength against the 200 ms search-only engine (Section 5.3; Limitations)
 
 The defender in all formation experiments is the search-only engine at 200 ms per move. This experiment compares two attackers against that engine in ordinary games: the network version at 200 ms and the search-only engine at 1 s. The question, the quantity, the reading of each answer and the paper sentences for each answer were fixed before the 1 s games were played. The analysis script was written and frozen before those games too.
 
@@ -14,13 +14,13 @@ The defender in all formation experiments is the search-only engine at 200 ms pe
 - **Score:** the score of an opening is the mean of its two colour-swapped games, from the 1 s side or the network side.
 - **Elo:** −400 log10(1/s − 1), where s is the mean of the opening scores.
 - **D:** Elo(1 s vs 200 ms) − Elo(network vs 200 ms).
-- **Interval:** a bootstrap over openings within each setup (both sides resampled with the same openings). There are 4,000 resamples, using Python `random` with seed 1. The interval is taken from sorted values 100 and 3,899 (0-based).
+- **Interval:** a bootstrap over openings within each setup (both sides resampled with the same openings). There are 4,000 resamples, using Python `random` with seed 1: setups in the order classic, imhotep, dynasty, openings in increasing seed, each drawn with `random.choice`. The interval is taken from sorted values 100 and 3,899 (0-based).
 
 ## Result
 
 | | Elo against search-only 200 ms |
 |---|---|
-| Network version, 200 ms | 171 (162 to 181) |
+| Network version, 200 ms | 171 (162 to 180) |
 | Search-only, 1 s | 189 (180 to 198) |
 
 D = +18 (+5 to +31).

@@ -3,7 +3,7 @@
 Code, networks and game records for the paper
 *Defensive Formations in a Laser Board Game* (Chisa Honda, draft for ACG 2027). The paper calls the measured groups "defensive formations"; scripts and file names still use "fortress" (fort, fadv, fctl) for the same thing.
 
-The development history before publication was squashed into a single commit; the full record is kept in a private repository.
+The development history before publication was squashed; the full record is kept in a private repository. The plan documents written before the experiments are in `plans/` (see below).
 
 The game is a two-player laser board game on a 10 × 8 board, played with the rules and the three common initial
 setups (Classic, Imhotep, Dynasty) of Khet (a trademark of its owner). This repository is not affiliated with the
@@ -20,24 +20,24 @@ trademark owner. Inside the code the game and the engines carry the author's own
 | `src/checks/draw_puzzles.js`, `conv/` | Fixed-depth scans on the 101 test positions from the author's games (Section 3.2). |
 | `src/checks/tune/`, `spsa.js` | Texel fitting and SPSA tuning of the 12 evaluation weights. |
 | `src/checks/fortress/` | Exploratory fortress analysis (proof-number search, rising moves). |
-| `src/khetai_bridge/` | Bridge to the public engine khetai (Section 2.4). khetai itself is not included; see its README. The search loop in `ai_harness.c` follows khetai's own entry point (MIT License, see `KHETAI_LICENSE.txt`). |
+| `src/khetai_bridge/` | Bridge to the public engine khetai (Section 2.3, "A public engine"). khetai itself is not included; see its README. The search loop in `ai_harness.c` follows khetai's own entry point (MIT License, see `KHETAI_LICENSE.txt`). |
 | `nn/models/` | Network weights used in the paper (`net_<name>.txt`) and training logs. |
 | `src/checks/runs/`, `src/khetai_bridge/runs/` | Game records (`*.games.jsonl`) and test summaries (`*.summary.json`) of every match, including experiments not reported in the paper. |
 | `src/checks/runs_local/` | Fixed-depth scans (`scan2/`, `eqd4_*`) and the inputs and outputs of the ranking measure (`rank/`). |
-| `paper/fig/` | Scripts for the two figures. |
+| `paper/fig/` | Script for Fig. 1 (board), and scripts for figures of earlier drafts (survival curves; `docs/fig_factor.pdf`). |
 
 Comments in the code are in Japanese.
 
 ## Network names
 
 `v2c` round 1 (128 units), `g2q16` round 2, `g3q16` round 3 (the network version in Sections 4–5), `c3q16` round-2 data with
-context inputs (plies since the last capture, ply count), `t25q16` / `t50q16` round 3 with 25% / 50% of a depth-4 search score mixed into the target,
+context inputs (plies since the last capture, ply count), `t25q16` / `t50q16` round-2 data with 25% / 50% of a depth-4 search score mixed into the target,
 `g4q16` / `g4q32` / `g4n128` round 4 with 16 / 32 / 128 first-layer units. "q16" networks were pruned from 128 to 16 units.
 
 ## Build
 
 ```
-cd engine-rs && cargo build --release      # no external crates
+(cd engine-rs && cargo build --release)    # no external crates
 node src/test.js                            # rule tests, should print ALL PASS
 ```
 
@@ -50,11 +50,23 @@ pvs,null2,qs2,w3=100/80/77/493/-633/-148/-2/-19/-9/58/5/-28,mate500,nn18,nnq,nnl
 with `HANSHABAN_NN=nn/models/net_g3q16.txt`; the search-only engine is the same string without `nn18,nnq,nnl170`.
 `nn<k>` sets the factor in percent; `nn2` makes one side read `HANSHABAN_NN2` instead.
 
+## Threefold repetition
+
+The referee (`src/engine.js`, and the same rule in `engine-rs/`) declares a draw at the third repetition of a position, where a position includes each piece's stored orientation. A scarab's orientations o and o+2 reflect the beam the same way but are stored as different, so a position can look the same three times before the draw is called. In the 7,560 games of the strength comparison of Section 5.3, 75 (1.0%) went on past a third look-alike repetition. Scoring those games as draws at that point changes D from 17.8 to 16.5 Elo. The break rates of Section 5 do not depend on draws.
+
+## Data fields
+
+- Position files (`src/checks/nn/data/*_positions.jsonl`): `pi` position number; `src` the source game, `<file>#<i>` where `i` is the game's `i` field (not the line number); `setup`; `moves` from the initial setup; `def` the defending side; `tier` the selection level, `yurui` / `futsuu` / `katai` = Loose / Medium / Hard of `docs/breaking_details.md` and `hito` = the human test set.
+- Replay files (`buhen_*`, `fadv_*`, `fctl_*`, `repick_*`): `att` the attacker, `rocket` = search-only engine and `nn` = network version; `att_ms` its time per move (newer files); `score` the attacker's score (1, 0.5, 0); `broken`, `brokenAt` (1-based ply after the start position), `brokenBy` (whose laser); `winner`: 0 or 1 a side, 2 a draw, −1 no result within 80 plies.
+- Match files (`*.games.jsonl` of `rs_sprt.js`): `i` game number, `seed` opening seed, `a_silver` true if engine A plays side 0, `score` the score of A (1, 0.5, 0), `depth_a` / `depth_b` mean search depths.
+- Engine nicknames in names and comments: `rocket` (ろけっと) is the search-only engine and `kariage` (かりあげ) the network version; `buhen` is the name of the formation experiment.
+- `answer_Q69` and `Q66`–`Q68` in some outputs refer to the questions of the plan documents in `plans/`.
+
 ## Where each result comes from
 
 | Paper | Records | Script |
 |---|---|---|
-| Section 2.4 (khetai ladder; the paper gives the main numbers, the full table is in the summaries) | `src/khetai_bridge/runs/timeodds2_*` | `src/khetai_bridge/match.js` with `RUST_ENGINE=engine-rs/target/release/hanshaban` (see its README) |
+| Section 2.3, "A public engine" (khetai ladder; the paper gives the main numbers, the full table is in the summaries) | `src/khetai_bridge/runs/timeodds2_*` | `src/khetai_bridge/match.js` with `RUST_ENGINE=engine-rs/target/release/hanshaban` (see its README) |
 | Fig. 1 (board) | `src/checks/nn/data/buhen_positions.jsonl` (position 287) | `paper/fig/dump_board.js` → `paper/fig/board.json`, `paper/fig/make_figs.py board` |
 | Section 3.2 (changes tried against fortresses; a table in earlier drafts) | `src/checks/runs/sen3_*.jsonl`, `seti1_*.jsonl`, `sq_classic.summary.json` | see "Changes tried against fortresses" below |
 | Table 1 (SPRT, 200 ms and 1 s) | `src/checks/runs/tc200ms_g3q16_vs_rocket_*`, `tc1s_g3q16_vs_rocket_*` | `src/checks/rs_sprt.js` |
@@ -70,9 +82,16 @@ with `HANSHABAN_NN=nn/models/net_g3q16.txt`; the search-only engine is the same 
 | Section 5.4, last paragraph, and the two reselected rows of Table 2: positions reselected by the attacker that failed in the source games | `src/checks/runs/g200_*.games.jsonl` (7,560 new games), `src/checks/runs/w12_s200/` (3,000 self-play games), `src/checks/runs/repick_*.jsonl` (replays) | `docs/reselection.md` (design fixed before the replays, commands and results); `src/checks/nn/repick_table.py` → `src/checks/runs_local/repick_table.json` |
 | Limitations, selected versus matched positions | the `fadv_*` and `fctl_*` run files | `src/checks/nn/fdef_table.py` (output in `src/checks/runs_local/fdef_table.json`) |
 | Procedural details and secondary numbers of Section 5 (moved out of the paper) | the run files above | `docs/breaking_details.md` |
-| Infiltration (end of Section 5.2; details moved out of the paper to `docs/infiltration.md`) | `src/checks/runs/tc1s_g3q16_vs_rocket_*` | `src/checks/nn/swaps.js`, `assass_follow.js`, `assass_fortress.js`, `paper/fig/` |
+| Infiltration (in earlier drafts, no longer in the paper; details in `docs/infiltration.md`) | `src/checks/runs/tc1s_g3q16_vs_rocket_*` | `src/checks/nn/swaps.js`, `assass_follow.js`, `assass_fortress.js`, `paper/fig/` |
 | Factor landscape (`docs/fig_factor.pdf`; Fig. 1 of earlier drafts) | `src/checks/runs_local/scan2/`, `eqd4_*` | `src/checks/draw_puzzles.js play --depth 4` |
 | Choosing a network (moved out of the paper to `docs/choosing_networks.md`) | `src/checks/runs/cut_*`, `src/checks/runs_local/rank/` | `src/checks/rs_sprt.js`, `src/checks/nn/rankcheck.js`, `decomp.js`, `boot_rank.py` |
+
+Table 1 is recomputed from the recorded games (when the record file exists, `rs_sprt.js` reads it instead of playing; only `minutes` changes). For example, Classic at 200 ms:
+
+```
+cd src
+SETUP=classic HANSHABAN_NN2=../nn/models/net_g3q16.txt node checks/rs_sprt.js 'pvs,null2,qs2,w3=100/80/77/493/-633/-148/-2/-19/-9/58/5/-28,mate500,nn18,nnq,nnl170,nn2' 'pvs,null2,qs2,w3=100/80/77/493/-633/-148/-2/-19/-9/58/5/-28,mate500' 200 0 20 1200 1 checks/runs/tc200ms_g3q16_vs_rocket_classic
+```
 
 For example, the ranking column of the table in `docs/choosing_networks.md`:
 
@@ -81,7 +100,7 @@ cd src
 node checks/nn/rankcheck.js score checks/runs_local/rank/ref4.jsonl checks/runs_local/rank/nn_g2q16.jsonl checks/runs_local/rank/nn_g3q16.jsonl
 ```
 
-`buhen_valid.json` lists the 256 engine positions that still meet the selection rule after a fix to the fortress test (a swapped defending piece shot on its new square was missed); `buhen_table.py` reports Table 2 on these and the 101 human positions.
+`buhen_valid.json` lists the 256 engine positions that still meet the selection rule after a fix to the fortress test (a swapped defending piece shot on its new square was missed). It was made by running the corrected `buhen.js` in `games` mode on the 3,034 source games with the settings of each level (`MIN_SIZE=5 STABLE=10`, `MIN_SIZE=5 STABLE=20`, `MIN_SIZE=7 STABLE=20`) and keeping the sampled positions that were selected again at the same ply; the seven dropped are positions 29, 43, 81, 109, 113, 241 and 253. The 263 engine positions were sampled from the output of the earlier `buhen.js` with seed 20261124; the sampling code was not kept, and the sample itself is `data/buhen_positions.jsonl`. `buhen_table.py` reports Table 2 on these and the 101 human positions.
 The first run of the fortress experiment (`buhen_play_part*.jsonl`) kept only the outcome of each game, not its
 moves; it was repeated with the moves saved (`buhen_play2_part*.jsonl`), and the paper reports the repeated run.
 The slower-attacker files hold one game per position (the search-only engine as attacker), so they are joined with
@@ -126,9 +145,9 @@ The records are in `src/checks/runs/` (`sen3_*.jsonl`, `seti1_*.jsonl`, `conv_*.
 
 The engine code and most experiment scripts were written by an AI model (Claude, Anthropic) under the author's
 direction, and the author did not read every line. All strength claims in the paper rest on the game records in this
-repository. Before submission, the central numbers were recomputed from the records by a separate AI model that was
-given only the paper's description of each computation and not this code.
+repository. Before submission, the central numbers were recomputed from the records by separate AI models that were
+given the paper's and the docs' descriptions of each computation and the records, but not this code.
 
 ## License
 
-Code: MIT (see `LICENSE`). Game records, positions and network weights: CC BY 4.0.
+Code: MIT (see `LICENSE`). Game records, positions and network weights: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The draft of the paper in `paper/` is not covered by these licenses.

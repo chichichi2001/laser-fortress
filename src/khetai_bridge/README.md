@@ -4,7 +4,7 @@ khetaiのコードはこのリポジトリに入れない（MIT だが、比べ�
 
 ```
 git clone https://github.com/jkugs/khetai ext/khetai     # 確かめたのは commit 61a522f
-gcc -O2 -w -DKHETAI_LIB='"ext/khetai/ext/khetai/khetai_lib.c"' -o khetai_ai src/khetai_bridge/ai_harness.c
+gcc -O2 -w -I. -DKHETAI_LIB='"ext/khetai/ext/khetai/khetai_lib.c"' -o khetai_ai src/khetai_bridge/ai_harness.c
 node src/khetai_bridge/match.js ./khetai_ai <組の数> [こちらのms=1000] [khetaiの秒=1] [種=1]
 ```
 
@@ -13,7 +13,7 @@ node src/khetai_bridge/match.js ./khetai_ai <組の数> [こちらのms=1000] [k
 - khetaiは同じ局面のくり返しを知らない。評価には ±25 のでたらめが入る（種は 1 手ごとに固定して渡す）。
 - 2026-11-17 の試し（4 組 8 局、1 手 1 秒）：こちら 2 勝 4 分 2 敗、得点率 0.50。1 手の平均時間はこちら 963ms・khetai 971ms、平均の深さはどちらも 5。局数が少なすぎて、強さの差はまだ何も言えない。
 
-## 強くなれない理由を棋譜から調べる（why.js、2026-11-17）
+## 強くなれない理由を棋譜から調べる（why.js、2026-11-17。why.js はこのリポジトリには入れていない）
 
 ```
 node src/khetai_bridge/why.js <対局の .games.jsonl ...> [--eval 4] [--deep 8] [--deepMs 20000] [--workers N] [--out 結果.json]

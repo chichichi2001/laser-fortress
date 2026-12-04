@@ -12,7 +12,7 @@ From the second round on, the held-out mean squared error of all networks lay wi
 **Table.** Held-out mean squared error against game result, sibling-ranking agreement with a depth-4 search, and playing strength against the previous network (200 ms, Elo range over the three setups). Strength uses the factor 0.18 for both networks, except round 4 (16-unit networks of rounds 4 and 3, both at 0.25); the round-2 variants (context inputs: plies since the last capture and ply count; targets mixing in a depth-4 search score) are compared with the round-2 network. Strength ranges are point estimates; a test accepting H0 does not show that a network was weaker. A paired bootstrap over the 1,000 positions separates round 3 from round 2 and the context-input network from round 2, not rounds 4 and 3.
 
 | Network | Held-out error | Ranking agreement | Strength |
-|—|—|—|—|
+|---|---|---|---|
 | No network | — | 0.640 | — |
 | Round 2 | 0.0990 | 0.674 | +51 to +120 |
 | Round 3 | 0.0987 | 0.679 | +19 to +31 |
