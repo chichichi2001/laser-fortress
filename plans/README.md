@@ -20,4 +20,4 @@ What was changed in the copies:
 - Google Drive file identifiers are removed.
 - The author's name and the times of the remarks are kept, so that the order of decisions can be followed. Where the author had no prediction, the plans say so.
 
-Terms in the plans: 要塞 ("fortress") is the defensive formation of the paper; かりあげ and NN 版 are the network version; ろけっと is the search-only engine; Q63 to Q69 are the questions whose answers the outputs in `src/checks/runs_local/` report. Table numbers in the plans are those of the draft at the time (the break-rate table was Table 3 and is now Table 2).
+Terms in the plans: 要塞 ("fortress") is the defensive formation of the paper; かりあげ and NN 版 are the network version; ろけっと is the search-only engine; Q63 to Q69 are the questions whose answers the outputs in `src/checks/runs_local/` report. Table numbers in the plans are those of the draft at the time (the break-rate table was Table 3 and is now Table 1).

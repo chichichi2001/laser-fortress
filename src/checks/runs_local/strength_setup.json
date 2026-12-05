@@ -1,0 +1,71 @@
+{
+ "classic": {
+  "openings": 630,
+  "games_per_side": 1260,
+  "D": {
+   "point": -5.7,
+   "lo": -29.6,
+   "hi": 17.1
+  },
+  "elo_network_vs_s200": {
+   "point": 203.6,
+   "lo": 186.8,
+   "hi": 221.6
+  },
+  "elo_s1000_vs_s200": {
+   "point": 197.9,
+   "lo": 180.7,
+   "hi": 214.5
+  },
+  "losses": {
+   "network": 120,
+   "s1000": 114
+  }
+ },
+ "imhotep": {
+  "openings": 630,
+  "games_per_side": 1260,
+  "D": {
+   "point": 79.4,
+   "lo": 60.5,
+   "hi": 98.3
+  },
+  "elo_network_vs_s200": {
+   "point": 89.0,
+   "lo": 75.9,
+   "hi": 101.8
+  },
+  "elo_s1000_vs_s200": {
+   "point": 168.4,
+   "lo": 154.1,
+   "hi": 182.1
+  },
+  "losses": {
+   "network": 185,
+   "s1000": 72
+  }
+ },
+ "dynasty": {
+  "openings": 630,
+  "games_per_side": 1260,
+  "D": {
+   "point": -34.4,
+   "lo": -59.0,
+   "hi": -9.4
+  },
+  "elo_network_vs_s200": {
+   "point": 236.1,
+   "lo": 217.2,
+   "hi": 255.4
+  },
+  "elo_s1000_vs_s200": {
+   "point": 201.7,
+   "lo": 185.0,
+   "hi": 218.8
+  },
+  "losses": {
+   "network": 118,
+   "s1000": 120
+  }
+ }
+}

@@ -16,7 +16,7 @@ Plies are counted from the initial setup, random opening plies included. Countin
 
 Bootstrap: 4,000 resamples drawn with Python's `random` module, seed 1. A group joins, directly or through other positions, the engine positions that share a source game or the same setup and moves up to the position; the human positions form one group per human game. Groups are listed in the order of their first position number, and each resample draws as many groups as there are with `random.choice`; the interval is the 101st and 3,900th of the sorted values. The rate is computed over the positions of the drawn groups.
 
-## Break rates by level (old Table 2 rows)
+## Break rates by level (rows of Table 2 in earlier drafts, Table 1 now)
 
 | Positions | n | Network 200 ms | Search-only 200 ms | 1 s | Difference |
 |---|---|---|---|---|---|
